@@ -17,8 +17,19 @@ console.log(str1.search('e'));
 console.log(str1.toUpperCase().toLowerCase().indexOf('e'));
 
 
-console.log(str1[0].toUpperCase() + str1.slice(1, str1.length));
+console.log(`${str1[0].toUpperCase()}${str1.slice(1, str1.length)}`);
 
 let stringMain = str1.split('-')[1];
 
-console.log(stringMain[0].toUpperCase() + stringMain.slice(1, stringMain.length));
+console.log(`${stringMain[0].toUpperCase()}${stringMain.slice(1, stringMain.length)}`);
+
+const otpVal = Math.round(Math.random()*10000).toString().padStart(4, '0');
+
+console.log(otpVal);
+
+function generateOtp() {
+  const array = new Uint32Array(1);
+  crypto.getRandomValues(array);
+  return (array[0] % 10000).toString().padStart(4, "0");
+}
+console.log(generateOtp());
